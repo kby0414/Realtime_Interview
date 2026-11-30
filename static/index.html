@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>면접 설정 | 직무별 AI 면접 연습실</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/audio-settings.js" defer></script>
+    <script src="/static/realtime.js" defer></script>
+    <script src="/static/rubric.js" defer></script>
+    <script src="/static/evaluation.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">직무별 AI 면접 연습실</div>
+    </header>
+
+    <main class="container workspace">
+      <h1>면접 설정</h1>
+      <div class="setup-grid">
+        <form id="interview-setup" class="panel">
+          <fieldset id="setup-fields" class="setup-fields" aria-label="면접 설정">
+            <div class="field">
+              <label for="role">직무</label>
+              <select id="role" disabled>
+                <option value="">직무를 선택하세요</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="question">면접 질문</label>
+              <select id="question" disabled>
+                <option value="">직무를 먼저 선택하세요</option>
+              </select>
+            </div>
+
+            <p id="load-message" class="status" role="status">질문 목록을 불러오는 중입니다.</p>
+            <button id="retry" type="button" hidden>다시 불러오기</button>
+
+            <div class="duration-grid">
+              <div>
+                <label for="prep-seconds">준비 시간</label>
+                <select id="prep-seconds">
+                  <option value="0">0초</option>
+                  <option value="15" selected>15초</option>
+                  <option value="30">30초</option>
+                  <option value="60">60초</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+                <div class="custom-duration" hidden>
+                  <label for="prep-custom">준비 시간 직접 입력 (초)</label>
+                  <input id="prep-custom" type="number" min="0" step="1" inputmode="numeric" required disabled>
+                </div>
+              </div>
+
+              <div>
+                <label for="answer-seconds">답변 시간</label>
+                <select id="answer-seconds">
+                  <option value="30">30초</option>
+                  <option value="60" selected>60초</option>
+                  <option value="90">90초</option>
+                  <option value="120">120초</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+                <div class="custom-duration" hidden>
+                  <label for="answer-custom">답변 시간 직접 입력 (초)</label>
+                  <input id="answer-custom" type="number" min="1" step="1" inputmode="numeric" required disabled>
+                </div>
+              </div>
+            </div>
+
+            <div class="audio-actions">
+              <button id="open-speaker-settings" type="button">스피커 설정</button>
+              <button id="open-microphone-settings" type="button">마이크 설정</button>
+            </div>
+            <button id="start-interview" class="primary-action start-action" type="submit" disabled>연습 시작</button>
+            <p class="status">답변하거나 음성 명령을 사용할 때 마이크 음성을 전송합니다.</p>
+          </fieldset>
+        </form>
+
+        <section class="panel preview" aria-labelledby="preview-title">
+          <h2 id="preview-title">선택한 질문</h2>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="preview-meta" class="question-meta" hidden></p>
+            <p id="preview-question" class="question-text">직무와 질문을 선택하면 여기에 표시됩니다.</p>
+          </div>
+
+          <div id="interview-timer" class="timer-panel" hidden>
+            <h2 id="timer-phase" tabindex="-1" aria-live="polite"></h2>
+            <p id="realtime-status" class="status" role="status" hidden></p>
+            <audio id="question-audio" autoplay></audio>
+            <p id="timer-readout" class="timer-readout" role="timer" aria-label="남은 시간"></p>
+            <p id="timer-result" class="status" role="status" hidden></p>
+            <section id="live-caption" class="answer-panel" aria-labelledby="caption-title" hidden>
+              <h3 id="caption-title">실시간 자막</h3>
+              <p id="mic-status" class="status" role="status"></p>
+              <p id="caption-text" class="transcript-text">말하면 여기에 자막이 표시됩니다.</p>
+            </section>
+            <section id="answer-review" class="answer-panel" aria-label="답변 확인 및 수정" hidden>
+              <label for="answer-draft">최종 답변 수정</label>
+              <p id="review-notice" class="status" role="status" hidden></p>
+              <textarea id="answer-draft" rows="5" maxlength="8000" placeholder="답변을 입력하거나 전사 내용을 수정하세요."></textarea>
+              <details>
+                <summary>음성 인식 원문 보기</summary>
+                <p id="original-transcript" class="transcript-text"></p>
+              </details>
+              <div class="evaluation-actions">
+                <p class="status">답변 평가를 누르면 수정란의 텍스트를 OpenAI에 전송합니다.</p>
+                <button id="evaluate-answer" class="primary-action" type="button" disabled>답변 평가</button>
+                <p id="evaluation-status" class="status" role="status" hidden></p>
+              </div>
+            </section>
+            <section id="evaluation-result" class="answer-panel" aria-labelledby="evaluation-title" hidden>
+              <h3 id="evaluation-title" tabindex="-1">면접 연습 결과</h3>
+              <p id="evaluation-score" class="evaluation-score"></p>
+              <p id="evaluation-version" class="question-meta"></p>
+              <button id="play-evaluation-feedback" class="primary-action" type="button">평가 음성 듣기</button>
+              <p id="evaluation-audio-status" class="status" role="status" hidden></p>
+              <audio id="evaluation-audio" autoplay></audio>
+              <details id="evaluation-script-details">
+                <summary>음성 안내 문장 보기</summary>
+                <p id="evaluation-script" class="transcript-text"></p>
+              </details>
+              <section aria-labelledby="score-details-title">
+                <h4 id="score-details-title">항목별 점수와 감점 근거</h4>
+                <ul id="evaluation-criteria" class="reference-list"></ul>
+              </section>
+              <section aria-labelledby="strengths-title">
+                <h4 id="strengths-title">잘한 부분</h4>
+                <ul id="evaluation-strengths" class="reference-list"></ul>
+              </section>
+              <section aria-labelledby="improvements-title">
+                <h4 id="improvements-title">개선 방향</h4>
+                <ul id="evaluation-improvements" class="reference-list"></ul>
+              </section>
+              <section aria-labelledby="sample-answer-title">
+                <h4 id="sample-answer-title">개선 답변 예시</h4>
+                <p id="evaluation-example" class="transcript-text"></p>
+              </section>
+              <details>
+                <summary>Agent_a 근거와 Agent_c 검수</summary>
+                <ul id="evaluation-sources" class="reference-list"></ul>
+                <p id="evaluation-limitations" class="status" hidden></p>
+                <p id="evaluation-review" class="transcript-text"></p>
+              </details>
+            </section>
+            <p id="voice-command-status" class="status" role="status" hidden></p>
+            <div class="timer-actions">
+              <button id="repeat-question" type="button" hidden>질문 다시 읽기</button>
+              <button id="begin-answer" class="primary-action" type="button" hidden>답변 바로 시작</button>
+              <button id="finish-answer" class="primary-action" type="button" hidden>답변 종료</button>
+              <button id="voice-command" type="button" hidden>음성 명령</button>
+              <button id="cancel-voice-command" type="button" hidden>명령 취소</button>
+              <button id="restart-interview" type="button">다시 시작</button>
+              <button id="reset-interview" type="button">설정으로 돌아가기</button>
+            </div>
+          </div>
+
+          <details id="evaluation-materials" class="rubric-panel" hidden>
+            <summary>평가 기준 및 근거</summary>
+            <section aria-labelledby="rubric-title">
+              <h3 id="rubric-title">질문별 평가 기준</h3>
+              <p id="rubric-status" class="status" role="status"></p>
+              <ul id="rubric-criteria" class="reference-list" aria-label="평가 항목"></ul>
+            </section>
+            <section aria-labelledby="evidence-title">
+              <h3 id="evidence-title">평가 근거 자료</h3>
+              <button id="search-evidence" type="button">근거 검색</button>
+              <p id="evidence-status" class="status" role="status"></p>
+              <ul id="evidence-list" class="reference-list" aria-label="검색된 근거"></ul>
+            </section>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="speaker-settings" class="audio-dialog" aria-labelledby="speaker-title">
+      <h2 id="speaker-title">스피커 설정</h2>
+      <label for="speaker-device">출력 장치</label>
+      <select id="speaker-device">
+        <option value="">시스템 기본 스피커</option>
+      </select>
+      <p id="speaker-settings-status" class="status" role="status"></p>
+      <button id="choose-speaker" type="button" hidden>다른 출력 장치 선택</button>
+      <form method="dialog" class="audio-actions">
+        <button id="test-speaker" type="button">테스트 소리 재생</button>
+        <button class="primary-action">완료</button>
+      </form>
+    </dialog>
+
+    <dialog id="microphone-settings" class="audio-dialog" aria-labelledby="microphone-title">
+      <h2 id="microphone-title">마이크 설정</h2>
+      <label for="microphone-device">입력 장치</label>
+      <select id="microphone-device">
+        <option value="">시스템 기본 마이크</option>
+      </select>
+      <p id="microphone-settings-status" class="status" role="status"></p>
+      <meter id="microphone-test-level" aria-label="마이크 입력 수준" min="0" max="1" value="0"></meter>
+      <form method="dialog" class="audio-actions">
+        <button id="test-microphone" type="button">마이크 테스트</button>
+        <button class="primary-action">완료</button>
+      </form>
+    </dialog>
+  </body>
+</html>

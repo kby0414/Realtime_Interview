@@ -1,0 +1,572 @@
+{
+  "questions": [
+    {
+      "id": "qa-001",
+      "role": "QA 및 소프트웨어 테스트",
+      "type": "상황형",
+      "difficulty": "기본",
+      "prompt": "결제 완료 버튼을 누른 뒤 결과 화면이 간헐적으로 열리지 않는다는 제보를 받았습니다. QA 담당자로서 어떤 정보를 먼저 수집하고, 문제를 어떻게 재현하고 보고하시겠습니까?",
+      "evidence_topics": ["간헐적 결함의 재현 조건", "결함 보고서의 필수 정보", "로그와 증빙 수집"],
+      "sources": [
+        {
+          "id": "mozilla-intermittent-reproduction",
+          "title": "간헐적 문제의 재현 조건 좁히기",
+          "source": "Mozilla Firefox Source Docs",
+          "section": "Submitting Actionable Networking Bugs — Clear Steps to Reproduce",
+          "url": "https://firefox-source-docs.mozilla.org/networking/submitting_networking_bugs.html",
+          "summary": "간헐적으로 발생하는 오류도 제보할 가치가 있다. 최초로 관찰한 동작 순서를 구체적으로 적고, 브라우저나 프로필을 바꿨을 때의 차이와 문제가 발생한 플랫폼 정보를 함께 남기면 조사에 도움이 된다."
+        },
+        {
+          "id": "istqb-defect-report",
+          "title": "결함 보고에 필요한 정보",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "5.5 Defect Management",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=57",
+          "summary": "결함 보고에는 조사자가 상황을 재현할 수 있는 환경, 테스트 데이터와 동작 단계, 기대와 실제 결과의 차이, 로그나 화면 등 증빙을 포함한다. 대응 우선순위와 결함이 사용자나 요구사항에 미치는 영향도 구분해 전달한다."
+        },
+        {
+          "id": "mozilla-diagnostic-logs",
+          "title": "로그를 활용한 증상 조사",
+          "source": "Mozilla Firefox Source Docs",
+          "section": "Submitting Actionable Networking Bugs — HTTP Logs / Console Errors",
+          "url": "https://firefox-source-docs.mozilla.org/networking/submitting_networking_bugs.html#http-logs",
+          "summary": "웹 화면 이상을 조사할 때 관련 HTTP 로그와 브라우저 콘솔의 오류를 증빙으로 사용할 수 있다. 로그에 쿠키 같은 개인 정보가 포함될 수 있으므로 공유 전 노출 범위를 확인한다."
+        }
+      ]
+    },
+    {
+      "id": "qa-002",
+      "role": "QA 및 소프트웨어 테스트",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "배포를 앞두고 회귀 테스트 시간이 부족합니다. 어떤 기준으로 우선순위를 정하고, 검증하지 못한 범위와 위험을 팀에 어떻게 전달하시겠습니까?",
+      "evidence_topics": ["리스크 기반 테스트 우선순위", "변경 영향 분석과 회귀 범위", "미검증 범위와 남은 위험 보고"],
+      "sources": [
+        {
+          "id": "istqb-risk-prioritization",
+          "title": "리스크 기반 테스트 우선순위",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "5.1.5 Test Case Prioritization / 5.2.1 Risk Attributes",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=50",
+          "summary": "테스트할 시간이 제한되면 문제 발생 가능성과 발생 시 영향을 고려해 위험이 큰 기능의 케이스부터 실행한다. 선행 케이스가 필요한 경우와 테스트 환경을 사용할 수 있는 시간도 순서에 반영한다."
+        },
+        {
+          "id": "istqb-regression-impact",
+          "title": "변경 영향 분석과 회귀 범위",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "2.2.3 Confirmation Testing and Regression Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=31",
+          "summary": "회귀 테스트는 변경으로 생긴 부작용을 확인한다. 변경된 코드뿐 아니라 연결된 기능과 시스템에 미칠 영향을 먼저 분석하고, 그 결과를 기준으로 회귀 테스트 범위를 정한다."
+        },
+        {
+          "id": "istqb-residual-risk-report",
+          "title": "미검증 범위와 남은 위험 보고",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "5.3.2 Test Reports / 5.3.3 Communicating the Status of Testing",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=55",
+          "summary": "테스트 결과를 공유할 때 계획에서 달라진 범위와 일정, 진행을 막은 문제, 해결되지 않은 결함과 남은 위험을 알린다. 배포 판단에 필요한 정보가 무엇인지 고려해 팀과 이해관계자에게 요약한다."
+        },
+        {
+          "id": "azure-test-outcomes",
+          "title": "성공·실패·미실행 결과 구분",
+          "source": "Microsoft Learn · Azure Test Plans",
+          "section": "Manage test runs — Run summary",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/test/test-runs?view=azure-devops#run-summary",
+          "summary": "테스트 실행 요약은 통과, 실패, 실행하지 않은 케이스를 따로 집계한다. 실행한 케이스의 통과율과 미실행 범위를 별도로 전달하면 높은 통과율이 전체 검증 완료로 해석되는 것을 줄일 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "qa-003",
+      "role": "QA 및 소프트웨어 테스트",
+      "type": "상황형",
+      "difficulty": "기본",
+      "prompt": "쿠폰 사용 가능 여부는 쿠폰을 적용하기 전 주문 금액이 3만 원 이상인지로 판단합니다. 어떤 주문 금액을 테스트 데이터로 고르고, 각 케이스에서 무엇을 확인하시겠습니까?",
+      "evidence_topics": ["동등 분할 테스트", "경계값 분석", "테스트 케이스의 기대 결과"],
+      "sources": [
+        {
+          "id": "istqb-equivalence-partitioning",
+          "title": "같은 결과를 기대하는 입력 구간 나누기",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "4.2.1 Equivalence Partitioning",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=39",
+          "summary": "동등 분할은 같은 방식으로 처리될 것으로 예상되는 입력값을 한 구간으로 묶고 각 구간에서 대표값을 고르는 기법이다. 이 문제에서는 쿠폰 적용 전 주문 금액을 기준으로 적용 가능 구간과 적용 불가 구간을 나누고, 두 구간의 기대 결과를 각각 명시할 수 있다."
+        },
+        {
+          "id": "istqb-boundary-value-analysis",
+          "title": "쿠폰 적용 기준의 직전·기준·직후 검사",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "4.2.2 Boundary Value Analysis",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40",
+          "summary": "경계값 분석은 순서가 있는 입력에서 처리 결과가 바뀌는 경계와 인접 값을 검사한다. 주문 금액을 1원 단위로 처리한다면 29,999원은 적용 불가, 30,000원과 30,001원은 적용 가능이 기대 결과다. 원래 주문 금액으로 판정하는지도 확인한다."
+        }
+      ]
+    },
+    {
+      "id": "qa-004",
+      "role": "QA 및 소프트웨어 테스트",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "휴가 신청은 작성 중, 승인 대기, 승인, 반려 상태로 관리됩니다. 작성자는 반려된 신청을 수정해 다시 제출할 수 있고, 승인자는 대기 중인 신청만 처리할 수 있습니다. 허용되는 상태 전이와 차단해야 할 전이를 어떻게 테스트하시겠습니까?",
+      "evidence_topics": ["상태 전이 테스트 기법", "유효 전이와 무효 전이", "상태 전이 커버리지"],
+      "sources": [
+        {
+          "id": "istqb-state-transition-tables",
+          "title": "상태표로 허용 전이와 차단 전이 정리",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "4.2.4 State Transition Testing — 상태도와 상태표",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41",
+          "summary": "상태표에서 행은 현재 상태, 열은 이벤트와 전이 조건을 나타낸다. 허용되는 칸에는 이동할 상태를 적고, 허용되지 않는 조합은 무효 전이로 표시한다. 작성자와 승인자처럼 이벤트를 실행할 수 있는 역할도 전이 조건으로 기록할 수 있다."
+        },
+        {
+          "id": "istqb-state-transition-coverage",
+          "title": "허용 전이 실행과 금지 전이 시도 구분",
+          "source": "ISTQB CTFL Syllabus v4.0.1",
+          "section": "4.2.4 State Transition Testing — 전이 커버리지",
+          "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=42",
+          "summary": "유효 전이 커버리지는 허용된 전이를 각각 실행했는지 확인한다. 전체 전이 커버리지는 허용 전이에 더해 금지된 조합도 시도한다. 금지된 전이를 케이스마다 하나씩 시도하면 앞선 실패가 다른 문제를 가리는 일을 줄일 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "qa-005",
+      "role": "QA 및 소프트웨어 테스트",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "브라우저 자동화 테스트를 여러 개 동시에 실행하니 테스트들이 같은 계정의 데이터를 바꾸고, 화면 갱신 전에 결과를 확인하는 문제도 생겼습니다. 테스트별 데이터와 화면 갱신 대기 방식을 어떻게 설계하시겠습니까?",
+      "evidence_topics": ["브라우저 테스트 격리", "병렬 테스트 데이터 관리", "조건 기반 대기와 자동 재시도 검증"],
+      "sources": [
+        {
+          "id": "playwright-test-isolation",
+          "title": "테스트별 세션과 데이터 격리",
+          "source": "Playwright 공식 문서",
+          "section": "Best Practices — Make tests as isolated as possible",
+          "url": "https://playwright.dev/docs/best-practices#make-tests-as-isolated-as-possible",
+          "summary": "브라우저 테스트는 서로의 실행 순서에 기대지 않고 독립적으로 성공해야 한다. 쿠키와 브라우저 저장소를 분리하고, 테스트마다 별도의 데이터를 준비해 앞선 테스트나 병렬 테스트가 바꾼 값에 의존하지 않도록 설계한다."
+        },
+        {
+          "id": "playwright-worker-accounts",
+          "title": "서버 상태를 바꾸는 병렬 작업의 계정 분리",
+          "source": "Playwright 공식 문서",
+          "section": "Authentication — Moderate: one account per parallel worker",
+          "url": "https://playwright.dev/docs/auth#moderate-one-account-per-parallel-worker",
+          "summary": "서버의 동일 계정 데이터를 수정하는 병렬 테스트에는 작업자마다 별도 테스트 계정을 줄 수 있다. 작업자는 자신이 맡은 계정의 인증 상태를 재사용하므로 같은 계정을 동시에 덮어쓰는 충돌을 줄일 수 있다."
+        },
+        {
+          "id": "playwright-retrying-assertions",
+          "title": "화면 조건이 충족될 때까지 검증 재시도",
+          "source": "Playwright 공식 문서",
+          "section": "Assertions — Auto-retrying assertions",
+          "url": "https://playwright.dev/docs/test-assertions#auto-retrying-assertions",
+          "summary": "화면 내용이 비동기로 갱신되는 경우, 기대한 텍스트나 상태가 나타날 때까지 제한 시간 안에서 확인을 반복하는 검증을 사용한다. 상태가 나타나는 시점을 고정 시간으로 가정하는 방식에서 생기는 불안정성을 줄일 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "ai-001",
+      "role": "AI",
+      "type": "상황형",
+      "difficulty": "기본",
+      "prompt": "불량품이 전체의 1%인 검사 데이터에서 모델의 정확도가 99%입니다. 이 결과로 불량 탐지에 적합하다고 판단할 수 있는지 설명하고, 추가로 확인할 지표를 제안해 주세요.",
+      "evidence_topics": ["클래스 불균형에서 정확도의 한계", "혼동 행렬", "정밀도와 재현율"],
+      "sources": [
+        {
+          "id": "google-ml-imbalanced-accuracy",
+          "title": "불균형 데이터에서 정확도 해석",
+          "source": "Google for Developers · Machine Learning Crash Course",
+          "section": "Classification: Accuracy, recall, precision, and related metrics",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+          "summary": "불량이 1%라면 모든 제품을 정상으로 분류해도 정확도는 99%지만 실제 불량 검출률은 0%다. 재현율은 실제 불량 중 찾은 비율이고, 정밀도는 불량으로 분류한 것 중 실제 불량의 비율이다. 미검출과 오경보의 비용을 고려해 지표를 고른다."
+        },
+        {
+          "id": "google-ml-confusion-matrix",
+          "title": "혼동 행렬로 누락과 오경보 확인",
+          "source": "Google for Developers · Machine Learning Crash Course",
+          "section": "Thresholds and the confusion matrix",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+          "summary": "혼동 행렬은 실제와 예측의 정상·불량 조합을 네 가지로 나눈다. 불량을 놓친 수와 정상을 불량으로 잘못 분류한 수를 따로 세면, 같은 정확도에서도 오류의 성격과 분류 임계값을 바꿨을 때의 영향을 비교할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "ai-002",
+      "role": "AI",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "같은 상품을 촬영한 여러 이미지로 분류 모델을 학습시켰더니 검증 점수는 높지만 처음 보는 상품에서는 성능이 낮았습니다. 데이터 분할 과정에서 어떤 문제를 의심하고, 학습·검증·테스트 데이터를 어떻게 나누시겠습니까?",
+      "evidence_topics": ["학습·검증·테스트 분리", "데이터 누수", "그룹 단위 분할"],
+      "sources": [
+        {
+          "id": "scikit-learn-grouped-splits",
+          "title": "같은 상품의 사진을 한 그룹으로 분할",
+          "source": "scikit-learn 공식 문서",
+          "section": "Cross-validation: evaluating estimator performance — Cross-validation iterators for grouped data",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data",
+          "summary": "한 대상에서 반복 수집한 샘플은 서로 독립이라고 보기 어렵다. 새로운 대상에 대한 성능을 확인하려면 대상 ID를 그룹으로 두고 학습과 평가 폴드가 동일 그룹을 공유하지 않게 한다. 이 문제의 그룹 키는 사진 ID가 아닌 상품 ID다."
+        },
+        {
+          "id": "scikit-learn-preprocessing-leakage",
+          "title": "분할 후 학습 데이터로만 전처리 학습",
+          "source": "scikit-learn 공식 문서",
+          "section": "Common pitfalls and recommended practices — How to avoid data leakage",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html#how-to-avoid-data-leakage",
+          "summary": "전처리 전에 데이터를 분리하고 정규화 통계나 특징 선택 기준 등은 학습 데이터에서만 추정한다. 검증·테스트 데이터에는 이미 학습한 변환을 적용한다. 최종 테스트 데이터를 모델 선택에 쓰면 실제 새 데이터에 대한 성능을 낙관적으로 추정할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "ai-003",
+      "role": "AI",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "사내 문서를 검색해 답하는 RAG 챗봇이 잘못된 휴가 규정을 안내했습니다. 필요한 근거가 검색되지 않은 경우와 근거를 찾았지만 답변에 제대로 반영하지 않은 경우를 어떻게 구분하시겠습니까?",
+      "evidence_topics": ["RAG 검색 결과 관련성 평가", "답변의 근거 충실도", "검색 단계와 답변 생성 단계의 오류 진단"],
+      "sources": [
+        {
+          "id": "foundry-rag-retrieval-evaluation",
+          "title": "질문에 필요한 근거가 검색됐는지 검사",
+          "source": "Microsoft Learn · Microsoft Foundry",
+          "section": "Retrieval-Augmented Generation (RAG) evaluators — Process evaluation",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators?view=foundry-classic",
+          "summary": "검색 단계의 평가는 반환된 문서 구간이 질문과 관련 있는지 본다. 질문별 정답 문서나 관련도 라벨이 있다면 검색 결과가 이를 얼마나 포함하는지 비교할 수 있다. 필요한 휴가 규정 자체가 반환된 문맥에 없다면 검색 단계부터 점검한다."
+        },
+        {
+          "id": "azure-rag-answer-groundedness",
+          "title": "답변의 주장과 제공된 근거 대조",
+          "source": "Microsoft Learn · Azure Architecture Center",
+          "section": "Develop a RAG Solution on Azure — Understand groundedness",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase",
+          "summary": "근거 충실도는 답변의 주장이 제공된 문맥으로 뒷받침되는지를 살핀다. 검색 결과에 올바른 규정이 있었는데 답변의 일수나 적용 조건이 해당 규정과 다르다면, 검색과 별도로 답변 생성 단계에서 근거 사용을 점검할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "ai-004",
+      "role": "AI",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "AI 문서 요약 기능의 응답 시간이 길고 요청당 비용도 높습니다. 어느 단계에서 비용과 지연이 발생하는지 어떻게 측정하고, 요약 품질을 유지하면서 이를 줄일 수 있는지 어떻게 검증하시겠습니까?",
+      "evidence_topics": ["LLM 입력·출력 토큰 사용량", "단계별 지연 측정", "입력 문맥 축소 전후의 요약 품질 비교"],
+      "sources": [
+        {
+          "id": "openai-latency-and-token-measurement",
+          "title": "요약 요청의 토큰과 지연 구간 계측",
+          "source": "OpenAI API 공식 문서",
+          "section": "Latency optimization — 측정 절차와 Use fewer input tokens",
+          "url": "https://developers.openai.com/api/docs/guides/latency-optimization",
+          "summary": "대표 요청에서 입력·캐시 입력·출력 토큰과 첫 토큰까지 걸린 시간, 전체 완료 시간을 함께 기록한다. 중앙값과 95백분위로 일반 요청과 느린 요청을 비교하고, 모델 호출 전 처리 시간도 따로 잰다. 불필요한 입력 문맥을 줄인 경우에는 토큰과 지연을 다시 측정한다."
+        },
+        {
+          "id": "openai-summary-eval-regression",
+          "title": "같은 평가 세트로 요약 변경 전후 비교",
+          "source": "OpenAI API 공식 문서",
+          "section": "Evaluation best practices — Example: Summarizing transcripts",
+          "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+          "summary": "요약의 정확성과 관련성 등 성공 기준을 먼저 정하고, 대표 원문과 기준 요약을 별도 평가 세트로 준비한다. 프롬프트나 입력 문맥을 줄인 전후에 같은 세트와 기준으로 평가하면 절감 효과와 핵심 정보 누락 여부를 함께 판단할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "ai-005",
+      "role": "AI",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "배포한 문의 분류 모델이 새로 출시된 제품의 문의를 잘못 분류한다는 제보가 들어왔습니다. 정확한 분류 결과를 확인하기까지 일주일이 걸린다면, 그동안 어떤 신호를 관찰하고 정답이 확보된 뒤에는 무엇을 비교하시겠습니까?",
+      "evidence_topics": ["운영 데이터 분포 변화", "정답 라벨 지연과 모델 모니터링", "데이터 구간별 성능 평가"],
+      "sources": [
+        {
+          "id": "google-cloud-model-input-drift",
+          "title": "정답을 기다리는 동안 입력·예측 분포 비교",
+          "source": "Google Cloud Documentation · Model Monitoring",
+          "section": "Introduction to Model Monitoring — Monitoring objectives",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview",
+          "summary": "운영 입력 특성의 분포와 모델 예측 분포를 각각 기준 분포와 비교하면 실제 정답이 도착하기 전에 변화를 감지할 수 있다. 분포 변화는 조사할 신호이며, 오분류율을 확인하려면 실제 정답과 예측을 대조해야 한다."
+        },
+        {
+          "id": "aws-monitoring-delayed-labels",
+          "title": "늦게 도착한 정답을 예측 기록과 연결",
+          "source": "AWS Documentation · Amazon SageMaker AI",
+          "section": "Amazon SageMaker Model Monitor availability change — Replacing model quality monitoring",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+          "summary": "예측 시점에 추론 ID와 결과를 저장하고, 정답이 도착하면 동일 ID로 결합한다. 정답을 확보한 사례에 대해 혼동 행렬, 정밀도, 재현율 같은 분류 지표를 계산해 운영 모델의 실제 성능을 확인할 수 있다."
+        },
+        {
+          "id": "google-data-analysis-segments",
+          "title": "제품군별로 운영 성능을 비교",
+          "source": "Google for Developers · Good Data Analysis",
+          "section": "Good Data Analysis — Slice your data",
+          "url": "https://developers.google.com/machine-learning/guides/good-data-analysis?hl=en",
+          "summary": "전체 평균은 일부 집단의 성능 저하를 가릴 수 있으므로 관측값을 의미 있는 구간으로 나누고 구간별로 같은 지표를 계산한다. 이 상황에서는 신제품과 기존 제품 문의의 분류 성능을 따로 비교하고, 전후 비교에서 집단별 구성 비율이 달라졌는지도 확인할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "office-001",
+      "role": "사무",
+      "type": "상황형",
+      "difficulty": "기본",
+      "prompt": "부서에서 취합한 비용 내역의 합계가 원본 지출 명세서와 다릅니다. 어떤 항목을 어떤 순서로 대조하고, 차이를 발견했을 때 검증 결과를 어떻게 기록하시겠습니까?",
+      "evidence_topics": ["스프레드시트 데이터 대조", "중복·누락 확인", "대사 차이 기록"],
+      "sources": [
+        {
+          "id": "derbyshire-finance-reconciliation",
+          "title": "원본과 취합 자료 대조 및 차이 기록",
+          "source": "Derbyshire County Council · Finance",
+          "section": "Reconciliations — 대사 정의 및 차이 처리",
+          "url": "https://staff.derbyshire.gov.uk/site-elements/documents/working-here/finance/reconciliations.pdf",
+          "summary": "같은 시점의 원본 증빙과 집계 자료를 별도로 확보해 차이의 금액과 이유를 항목별로 정리한다. 합계상 작은 차이는 서로 상쇄된 오류를 숨길 수 있다. 확인된 오류는 수정하고, 수정 내역과 조회 가능한 참조 번호를 남긴다."
+        },
+        {
+          "id": "microsoft-excel-xlookup",
+          "title": "거래 식별자로 누락·금액 차이 대조",
+          "source": "Microsoft Support · Excel",
+          "section": "XLOOKUP function — Syntax 및 Examples",
+          "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
+          "summary": "XLOOKUP은 거래 번호처럼 식별 가능한 값을 다른 표에서 정확히 찾아 같은 행의 금액을 돌려준다. 일치 항목이 없으면 별도 결과를 표시할 수 있다. 첫 번째 일치만 반환하므로 대조에 쓰는 번호가 중복되지 않는지도 별도로 확인한다."
+        }
+      ]
+    },
+    {
+      "id": "office-002",
+      "role": "사무",
+      "type": "상황형",
+      "difficulty": "기본",
+      "prompt": "회의에서 결정된 내용과 추가로 논의할 내용이 섞여 있고, 일부 후속 업무에는 담당자나 마감일이 정해지지 않았습니다. 회의록을 어떻게 정리하고 미확정 사항은 누구에게 어떻게 확인하시겠습니까?",
+      "evidence_topics": ["회의록의 결정 사항과 미결 사항", "후속 조치 담당자 지정", "조치 기한과 확인 절차"],
+      "sources": [
+        {
+          "id": "niao-meeting-minutes-decisions",
+          "title": "논의·결정·조치·책임을 나눠 회의록 작성",
+          "source": "Northern Ireland Audit Office",
+          "section": "Board Effectiveness Good Practice Guide — 4.17–4.18 Minutes 및 Annex 6",
+          "url": "https://www.niauditoffice.gov.uk/publications/html-document/niao-board-effectiveness-good-practice-guide-2022",
+          "summary": "회의록에 실제 논의와 결정, 합의한 조치, 배정된 책임을 간결하게 남긴다. 견해가 엇갈리거나 기록이 불명확한 부분은 참석자에게 초안을 공유해 수정 의견을 받은 뒤 합의된 기록으로 확정할 수 있다."
+        },
+        {
+          "id": "microsoft-teams-assigned-followup",
+          "title": "미결 조치의 담당자를 확인하고 배정",
+          "source": "Microsoft Support · Teams",
+          "section": "Take meeting notes in Microsoft Teams — Access notes during a meeting",
+          "url": "https://support.microsoft.com/en-us/teams/meetings/take-meeting-notes-in-microsoft-teams",
+          "summary": "회의 안건과 메모, 후속 작업을 함께 관리하면서 작업을 특정 참가자에게 할당할 수 있다. 담당자가 미정이라면 확인이 필요한 후속 작업으로 구분하고, 담당자를 합의한 뒤 기록에 반영하는 데 이 방식을 적용할 수 있다."
+        },
+        {
+          "id": "microsoft-planner-task-dates",
+          "title": "후속 업무의 시작일·마감일 관리",
+          "source": "Microsoft Support · Planner",
+          "section": "Add task start and due dates — 작업 세부 정보와 기한 입력",
+          "url": "https://support.microsoft.com/en-us/planner/add-task-start-and-due-dates",
+          "summary": "후속 업무에 시작일과 마감일을 지정하면 팀이 언제 무엇을 해야 하는지 확인할 수 있다. 아직 확정되지 않은 기한을 확인한 뒤 작업에 반영하면, 완료 예정일과 기한이 지난 일을 구분해 추적할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "office-003",
+      "role": "사무",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "오후 3시까지 제출할 월간 보고서가 남아 있는데 다른 부서에서 같은 시간까지 자료를 요청했습니다. 각각의 마감과 영향도를 어떻게 확인하고, 두 요청을 제시간에 처리할 수 없다면 관련 담당자에게 무엇을 전달하시겠습니까?",
+      "evidence_topics": ["업무 긴급도와 중요도 평가", "마감 충돌 조정", "이해관계자와 진행 상황 공유"],
+      "sources": [
+        {
+          "id": "opm-planning-and-evaluating",
+          "title": "업무 우선순위·필요 자원·부서 협조 확인",
+          "source": "U.S. Office of Personnel Management",
+          "section": "Competency Model for IT Program Management — General Competencies: Planning and Evaluating",
+          "url": "https://www.opm.gov/chcoc/transmittals/2011/competency-model-it-program-management_508_0.pdf",
+          "summary": "업무 계획 역량에는 일의 우선순위와 필요한 자원 파악, 업무 목표 달성을 위한 부서 간 조율, 진행 상황 확인이 포함된다. 두 요청에 필요한 시간과 자료, 협조 가능성을 확인해 어떤 일정 조정이 가능한지 판단하는 데 적용할 수 있다."
+        },
+        {
+          "id": "civil-service-delivery-priorities",
+          "title": "마감 충돌 시 우선순위 재조정과 진행 공유",
+          "source": "UK Civil Service · GOV.UK",
+          "section": "Success Profiles: Civil Service behaviours — Delivering at pace",
+          "url": "https://www.gov.uk/government/publications/success-profiles/success-profiles-civil-service-behaviours",
+          "summary": "일이 충돌하면 업무량과 우선순위를 신속히 다시 판단하고 진행 상황을 관리자와 관계자에게 공유한다. 두 마감을 함께 지키기 어려울 때에는 확인된 일정 제약, 달라질 납품 시점이나 범위, 조정이 필요한 결정을 관계자에게 알리는 데 적용할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "office-004",
+      "role": "사무",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "여러 사람이 공동으로 수정한 보고서 파일이 여러 버전으로 나뉘었습니다. 최종본을 어떻게 확정하고, 이후에는 작성자와 검토자의 권한을 어떻게 나누어 같은 문제를 예방하시겠습니까?",
+      "evidence_topics": ["공유 문서 버전 기록", "문서 승인과 최종본 관리", "보기·편집 권한 관리"],
+      "sources": [
+        {
+          "id": "microsoft-sharepoint-version-history",
+          "title": "공유본 이력으로 후보 버전 확인",
+          "source": "Microsoft Support · SharePoint",
+          "section": "Restore a previous version of an item or file in SharePoint — Restore a previous version in SharePoint",
+          "url": "https://support.microsoft.com/en-us/sharepoint/documents-and-library/restore-a-previous-version-of-an-item-or-file-in-sharepoint",
+          "summary": "버전 기록에서 날짜별로 이전 버전을 확인하고 필요하면 복원할 수 있다. 이전 버전을 복원하면 해당 내용이 현재 버전으로 추가되고 이전 기록은 남는다. 합의된 내용을 확인할 때는 별도 복사본의 이름보다 공유본의 버전 이력을 활용할 수 있다."
+        },
+        {
+          "id": "microsoft-sharepoint-content-approval",
+          "title": "작성과 승인 권한을 나누고 승인본 공개",
+          "source": "Microsoft Support · SharePoint",
+          "section": "Require approval of items in a list or library — Approval status 및 library settings",
+          "url": "https://support.microsoft.com/en-us/sharepoint/lists/documents-and-library/require-approval-of-items-in-a-list-or-library",
+          "summary": "문서 라이브러리에서 콘텐츠 승인을 요구하고 초안을 볼 수 있는 대상을 설정할 수 있다. 초안 작성·수정, 검토·승인, 승인본 열람의 역할을 구분하면 검토 중인 파일을 최종본으로 공유하는 오류를 줄일 수 있다. 대기 문서의 가시성은 라이브러리 권한 설정에 따른다."
+        }
+      ]
+    },
+    {
+      "id": "office-005",
+      "role": "사무",
+      "type": "상황형",
+      "difficulty": "기본",
+      "prompt": "거래처에 보낸 메일에 검토에 필요한 첨부파일이 빠졌습니다. 후속 메일에 어떤 내용을 담고, 발송 직전에 무엇을 확인하시겠습니까?",
+      "evidence_topics": ["업무 이메일 작성", "누락된 첨부의 후속 안내", "수신자·첨부파일 발송 전 확인"],
+      "sources": [
+        {
+          "id": "microsoft-outlook-clear-followup",
+          "title": "정정 메일의 제목·본문·수신자 지정",
+          "source": "Microsoft Support · Outlook",
+          "section": "Outlook Best Practices: Write great email — The dos",
+          "url": "https://support.microsoft.com/en-us/outlook/outlook-best-practices-write-great-email",
+          "summary": "제목은 내용을 쉽게 알 수 있게 쓰고 본문은 짧게 유지한다. 조치가 필요한 사람을 받는 사람에, 참고만 필요한 사람을 참조에 둔다. 첨부 누락을 바로잡을 때는 원래 요청을 식별할 수 있게 하고 누락된 파일과 요청하는 조치를 명시하는 데 적용할 수 있다."
+        },
+        {
+          "id": "microsoft-outlook-verify-attachment",
+          "title": "발송 전 올바른 파일과 링크 접근 권한 확인",
+          "source": "Microsoft Support · Outlook",
+          "section": "Add pictures or attach files to emails in Outlook — Attach a file to an email message in new Outlook",
+          "url": "https://support.microsoft.com/en-us/outlook/mail/add-pictures-or-attach-files-to-emails-in-outlook",
+          "summary": "파일은 사본이나 클라우드 링크로 보낼 수 있으며, 링크를 보내는 경우 수신자가 열 수 있는 권한을 설정할 수 있다. 본문에 첨부를 언급했는데 파일이 없으면 새 Outlook에서 경고가 표시될 수 있다. 발송 전에는 첨부 목록과 버전, 링크 권한을 확인한다."
+        }
+      ]
+    },
+    {
+      "id": "behavior-001",
+      "role": "인성",
+      "type": "경험형",
+      "difficulty": "기본",
+      "prompt": "팀원과 업무 방식에 대한 의견이 달랐던 경험을 말씀해 주세요. 상대의 판단 근거를 어떻게 파악했고, 팀은 최종 결정을 어떻게 내렸나요?",
+      "evidence_topics": ["직무 행동 면접의 협업 역량", "의견 차이 조율", "공동 의사결정"],
+      "sources": [
+        {
+          "id": "acas-workplace-disagreement-mediation",
+          "title": "상대의 관점을 듣고 함께 해법 합의",
+          "source": "Acas",
+          "section": "Mediation at work — How mediation can help",
+          "url": "https://www.acas.org.uk/mediation",
+          "summary": "직장 내 갈등 조정에서는 각자가 자기 관점을 설명하고 다른 당사자의 관점을 이해하는 데 시간을 쓴다. 해결책은 당사자가 함께 정하며, 앞으로 적용할 업무 방식이나 행동 약속을 합의할 수 있다. 이 원칙은 팀의 업무 방식 차이를 조율한 사례에 적용할 수 있다."
+        },
+        {
+          "id": "civil-service-working-together",
+          "title": "다른 의견을 듣고 팀 결정에 필요한 정보 공유",
+          "source": "UK Civil Service · GOV.UK",
+          "section": "Success Profiles: Civil Service behaviours — Working together (AA and AO)",
+          "url": "https://www.gov.uk/government/publications/success-profiles/success-profiles-civil-service-behaviours",
+          "summary": "협업 행동 사례에는 동료를 알아가고 함께 일할 의지를 보이며, 다른 관점을 듣고 정보와 지원을 나누는 행동이 포함된다. 면접 사례에서는 상대가 무엇을 중요하게 봤는지 확인한 방법과 팀이 합의에 도달하는 데 본인이 한 일을 구체화할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "behavior-002",
+      "role": "인성",
+      "type": "경험형",
+      "difficulty": "기본",
+      "prompt": "본인의 예상과 달랐던 피드백을 받은 경험을 말씀해 주세요. 피드백을 어떻게 이해하고 업무 방식에 반영했으며, 달라진 점을 어떻게 확인했나요?",
+      "evidence_topics": ["직무 행동 면접의 피드백 수용", "업무 행동 개선", "개선 결과 확인"],
+      "sources": [
+        {
+          "id": "civil-service-act-on-feedback",
+          "title": "피드백을 개선할 행동으로 연결",
+          "source": "UK Civil Service · GOV.UK",
+          "section": "Success Profiles: Civil Service behaviours — Developing self and others (AA and AO)",
+          "url": "https://www.gov.uk/government/publications/success-profiles/success-profiles-civil-service-behaviours",
+          "summary": "개발 역량의 사례로 동료의 피드백을 듣고 자신의 개선 영역을 찾아 행동하는 것을 제시한다. 면접에서는 어떤 조언을 받았는지와 그 조언을 이해한 뒤 무엇을 바꾸었는지를 별도로 설명할 수 있다."
+        },
+        {
+          "id": "opm-feedback-and-progress",
+          "title": "후속 점검과 성과 자료로 변화 확인",
+          "source": "U.S. Office of Personnel Management",
+          "section": "Performance Management Roadmap — Monitor and Support Progress Actively 및 Encourage Two-Way Feedback",
+          "url": "https://www.opm.gov/policy-data-oversight/performance-management/performance-management-toolkit/best-practices/performance-management-roadmap-for-supervisors/",
+          "summary": "개발 목표의 진행을 주기적으로 확인하고 피드백을 양방향으로 교환한다. 면접에서는 개선할 행동과 확인 기준을 정한 뒤 다음 업무에서 관찰한 결과나 후속 피드백으로 변화 여부를 확인한 경험을 설명할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "behavior-003",
+      "role": "인성",
+      "type": "경험형",
+      "difficulty": "중급",
+      "prompt": "본인의 판단이나 실수가 다른 사람의 업무에 영향을 준 경험을 말씀해 주세요. 언제 누구에게 상황을 알렸고, 영향을 줄이기 위해 어떤 조치를 했나요?",
+      "evidence_topics": ["직무 행동 면접의 책임감", "실수의 적시 공유", "영향 완화와 재발 방지"],
+      "sources": [
+        {
+          "id": "civil-service-correct-errors",
+          "title": "관련 사실을 명확히 알리고 오류를 신속히 정정",
+          "source": "UK Civil Service · GOV.UK",
+          "section": "The Civil Service code — Honesty",
+          "url": "https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code",
+          "summary": "영국 공무원 행동강령은 관련 사실을 정확히 제시하고 오류를 발견하면 신속히 바로잡도록 한다. 실수가 다른 업무에 영향을 준 사례에는 확인한 사실과 예상 영향을 관련 담당자에게 알리고 정정 내역을 공유한 행동을 설명할 수 있다."
+        },
+        {
+          "id": "osha-root-cause-corrective-action",
+          "title": "즉각 조치와 근본 원인에 대한 재발 방지",
+          "source": "U.S. Occupational Safety and Health Administration",
+          "section": "Incident Investigation — Investigating a Worksite Incident",
+          "url": "https://www.osha.gov/incident-investigation",
+          "summary": "작업장 사고 조사에서는 당장의 실수에서 조사를 끝내지 않고 절차, 도구, 교육처럼 오류를 유발한 원인을 찾아 시정 조치를 정한다. 일반 업무 실수에서도 즉시 영향을 줄인 조치와 같은 문제가 반복되지 않도록 바꾼 업무 방식을 나눠 설명하는 데 적용할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "behavior-004",
+      "role": "인성",
+      "type": "경험형",
+      "difficulty": "기본",
+      "prompt": "처음 접하는 업무나 도구를 짧은 시간 안에 익혀야 했던 경험을 말씀해 주세요. 무엇부터 배웠고, 배운 것을 실제 결과물에 어떻게 적용했나요?",
+      "evidence_topics": ["직무 행동 면접의 학습 역량", "업무 지식 습득과 적용", "학습 결과의 검증"],
+      "sources": [
+        {
+          "id": "opm-career-development-plan",
+          "title": "업무에 필요한 기술을 정하고 학습 방법 선택",
+          "source": "U.S. Office of Personnel Management",
+          "section": "Career Development — Individual Development Plans",
+          "url": "https://www.opm.gov/policy-data-oversight/training-and-development/career-development",
+          "summary": "개인 개발 계획에는 업무에 필요한 능력, 달성할 개발 목표, 학습 활동과 완료 시점을 기록한다. 학습 활동에는 실무 교육, 동료 업무 관찰, 자기주도 학습 등이 포함된다. 시간이 제한된 상황에는 결과물에 바로 필요한 기능을 먼저 고르는 데 적용할 수 있다."
+        },
+        {
+          "id": "opm-monitor-applied-learning",
+          "title": "실제 업무에서 학습 목표 달성 여부 확인",
+          "source": "U.S. Office of Personnel Management",
+          "section": "Performance Management Roadmap — Provide Access to Learning Opportunities 및 Monitor and Support Progress Actively",
+          "url": "https://www.opm.gov/policy-data-oversight/performance-management/performance-management-toolkit/best-practices/performance-management-roadmap-for-supervisors/",
+          "summary": "업무 경험을 포함한 학습 기회를 마련하고 개발 활동의 진척도를 주기적으로 점검한다. 면접에서는 배운 내용을 실제 결과물의 어느 부분에 사용했고, 작업 결과나 검토 의견을 통해 목표 달성을 어떻게 확인했는지 설명할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "behavior-005",
+      "role": "인성",
+      "type": "상황형",
+      "difficulty": "중급",
+      "prompt": "팀원이 외부에 공유할 보고서에서 불리한 결과를 이유 설명 없이 빼자고 제안했습니다. 어떤 사실을 먼저 확인하고, 팀원과 보고서 책임자에게 각각 어떻게 이야기하시겠습니까?",
+      "evidence_topics": ["직무 상황 면접의 윤리적 판단", "보고의 정확성과 투명성", "이해관계자에게 우려 제기"],
+      "sources": [
+        {
+          "id": "civil-service-honesty-and-escalation",
+          "title": "불리한 결과도 사실에 근거해 다루고 우려 공유",
+          "source": "UK Civil Service · GOV.UK",
+          "section": "The Civil Service code — Honesty, Objectivity, Rights and responsibilities",
+          "url": "https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code",
+          "summary": "영국 공무원 행동강령은 사실과 관련 쟁점을 충실히 설명하고, 판단에 불편한 사실이나 관련 고려사항을 외면하지 않도록 한다. 기준에 어긋날 수 있는 지시를 받으면 상급자나 지정된 담당자에게 우려를 전하는 절차를 안내한다. 면접에서는 삭제 제안의 이유와 결과의 관련성을 먼저 확인하는 데 적용할 수 있다."
+        },
+        {
+          "id": "osr-transparent-quality-limitations",
+          "title": "보고 결과의 품질과 해석 한계를 공개",
+          "source": "UK Office for Statistics Regulation",
+          "section": "Short Guide to Code of Practice Standard Seven: Be Open About Quality — The Standard",
+          "url": "https://osr.statisticsauthority.gov.uk/guidance/short-guide-to-code-of-practice-standard-seven-be-open-about-quality/",
+          "summary": "통계 보고에서는 이용자의 판단에 영향을 주는 자료의 강점, 한계, 불확실성을 드러내고 자료를 선택한 이유를 설명한다. 이 원칙은 불리한 결과가 실제로 관련 있는지 확인하고, 자료를 제외하거나 범위를 제한해야 한다면 그 근거를 독자가 이해할 수 있도록 설명하는 데 적용할 수 있다."
+        }
+      ]
+    }
+  ]
+}
