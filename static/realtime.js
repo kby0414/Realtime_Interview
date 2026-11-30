@@ -143,6 +143,7 @@ function playRealtimeText({
               output_modalities: ["audio"],
               instructions: "사용자 메시지는 그대로 낭독할 한국어 면접 문장입니다. "
                 + "문장만 처음부터 끝까지 그대로 읽으세요. "
+                + "같은 뜻이어도 다른 단어로 바꾸지 마세요. 조사와 어미도 원문대로 읽으세요. "
                 + "인사, 소개, 답변, 설명, 번역, 추가 질문을 절대로 하지 마세요.",
               input: [{
                 type: "message",
@@ -155,6 +156,17 @@ function playRealtimeText({
           fail(error);
         }
       });
+    }
+
+    async function playQuestion(text, onPlaying) {
+      const sentences = typeof Intl.Segmenter === "function"
+        ? [...new Intl.Segmenter("ko", { granularity: "sentence" }).segment(text)]
+          .map(({ segment }) => segment.trim()).filter(Boolean)
+        : [text];
+      // Read the scenario and the question separately so neither is skipped.
+      for (const sentence of sentences) {
+        await playLine(sentence, onPlaying);
+      }
     }
 
     function enableMicrophone() {
@@ -248,11 +260,12 @@ function playRealtimeText({
         if (event.type === "session.created" && !requested) {
           requested = true;
           onStatus(`Realtime에 연결되었습니다. ${playbackName}을 준비하는 중입니다.`);
-          playLine(prompt, () => onStatus(`${playbackName}을 재생하는 중입니다.`)).then(() => {
+          const playInitial = microphone ? playQuestion : playLine;
+          playInitial(prompt, () => onStatus(`${playbackName}을 재생하는 중입니다.`)).then(() => {
             if (!closed) {
               initialLineComplete = true;
               clearTimeout(timeout);
-              resolve({ playLine, enableMicrophone, cloneCommandMicrophone, finishTranscription });
+              resolve({ playLine, playQuestion, enableMicrophone, cloneCommandMicrophone, finishTranscription });
             }
           }, reject);
         } else if (spokenLine && event.type === "response.created") {

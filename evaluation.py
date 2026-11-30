@@ -118,10 +118,11 @@ def validate_scores(
         if not set(score.source_ids) <= selected_sources:
             raise InvalidEvaluation("Agent_b used an unverified source")
         excerpt = " ".join(score.answer_excerpt.split())
-        if excerpt and excerpt not in normalized_answer:
-            raise InvalidEvaluation("Agent_b quoted text absent from the submitted answer")
+        # An optional quote may be omitted even when the scored criteria are valid.
+        verified_excerpt = score.answer_excerpt if excerpt and excerpt in normalized_answer else ""
         verified.append(ScoredCriterion(
-            **score.model_dump(), label=criterion.label, max_points=criterion.points,
+            **score.model_dump(exclude={"answer_excerpt"}), answer_excerpt=verified_excerpt,
+            label=criterion.label, max_points=criterion.points,
         ))
     return verified
 

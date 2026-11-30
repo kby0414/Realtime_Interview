@@ -80,5 +80,743 @@
         "partial_credit": "테스트 결과는 설명하지만 미실행과 통과의 구분 또는 배포 권고가 모호하다."
       }
     ]
+  },
+  {
+    "question_id": "qa-003",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "쿠폰 적용 전 주문 금액과 3만 원 이상이라는 포함 조건을 정확히 파악한다.",
+        "partial_credit": "금액 조건은 찾았지만 적용 전 금액이나 기준값 포함 여부가 불명확하다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "1원 단위의 경계값 29,999원·30,000원·30,001원을 고르고 적용 불가·가능·가능을 판정한다.",
+        "partial_credit": "경계 주변은 확인하지만 한 값을 빼거나 기대 판정 일부를 잘못 정한다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "금액별 가능·불가 구간을 정한 뒤 경계와 대표값을 선택하고 결과를 확인한다.",
+        "partial_credit": "몇 가지 값을 나열했지만 왜 그 값을 골랐는지 연결이 약하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "각 금액에서 버튼 또는 할인 적용 여부와 최종 주문 금액의 기대 결과를 구체적으로 짝지어 설명한다.",
+        "partial_credit": "각 케이스의 적용 가능 여부는 설명하나 실제 확인 방법이 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "주",
+        "partial_credit": "문"
+      }
+    ]
+  },
+  {
+    "question_id": "qa-004",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "재제출과 승인자의 처리 범위를 모두 해석하고 상태별 테스트로 연결한다.",
+        "partial_credit": "승인 흐름은 이해했지만 재제출이나 처리 가능 상태를 놓친다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "작성 중 제출, 대기 중 승인·반려, 반려 수정·재제출을 구분하고 상태와 실행 역할을 함께 검증한다.",
+        "partial_credit": "주요 정상 전이는 언급하나 역할이나 반려 처리에 빠진 전이가 있다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "상태·이벤트·역할이 있는 전이표를 만들고 허용·금지 전이를 각각 독립 실행한다.",
+        "partial_credit": "정상과 예외를 구분하나 시작 상태나 케이스 격리가 불명확하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "대기 외 승인이나 작성자의 승인 시도 등 차단 사례의 오류와 상태 불변을 확인한다.",
+        "partial_credit": "차단 사례는 있으나 기대 오류나 상태 불변을 확인하지 않는다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "현",
+        "partial_credit": "재"
+      }
+    ]
+  },
+  {
+    "question_id": "qa-005",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "병렬 테스트의 공용 데이터 충돌과 비동기 화면 검증 시점 문제를 구분한다.",
+        "partial_credit": "두 문제 중 하나만 원인으로 다룬다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "테스트별 브라우저 컨텍스트와 서버 데이터·계정을 격리하고 기대 조건 기반으로 대기한다.",
+        "partial_credit": "세션 분리와 대기를 언급하지만 서버 데이터 충돌 또는 조건 기반 검증이 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "독립 데이터 준비·실행·검증·정리 순서를 제시하고 병렬 재실행으로 검증한다.",
+        "partial_credit": "격리 조치는 제시하나 데이터 수명주기나 재검증 순서가 빠진다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "고유 데이터 키와 상태가 바뀔 때까지 재시도하는 검증의 예를 든다.",
+        "partial_credit": "예시는 있으나 고유 키나 확인할 구체적 화면 상태가 불명확하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "브",
+        "partial_credit": "라"
+      }
+    ]
+  },
+  {
+    "question_id": "ai-001",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "불량 비율이 1%라 정확도 99%만으로 적합성을 판단할 수 없는 이유를 설명한다.",
+        "partial_credit": "불균형은 파악하지만 정확도가 높게 나올 수 있는 이유가 불명확하다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "모두 정상품으로 분류하는 기준선과 비교하고 불량 클래스 재현율·정밀도·혼동행렬을 제시한다.",
+        "partial_credit": "대안 지표는 있으나 양성 클래스나 기준선이 불명확하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "기준선 비교, 오류 유형 평가, 현장 비용을 고려한 임계값 판단 순으로 연결한다.",
+        "partial_credit": "지표를 나열했으나 모델 채택 판단과 연결하지 못한다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "불량 누락과 정상 오검출의 의미 또는 수치 예와 평가 방식을 제시한다.",
+        "partial_credit": "누락 또는 오검출의 영향 한 가지만 구체적으로 설명한다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "전",
+        "partial_credit": "체"
+      }
+    ]
+  },
+  {
+    "question_id": "ai-002",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "동일 상품 이미지가 여러 분할에 포함되는 데이터 누출을 의심하고 새 상품 평가 목적을 짚는다.",
+        "partial_credit": "과적합을 의심하지만 상품 중복 누출을 구체화하지 않는다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "상품 ID 기준 그룹 분할로 동일 상품의 이미지가 학습·검증·테스트를 가로지르지 않게 한다.",
+        "partial_credit": "이미지를 무작위 분할하거나 그룹 분할을 한 세트에만 적용한다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "분할 후 학습·검증·최종 테스트의 역할을 구분하고 전처리를 학습 데이터로만 맞춘다.",
+        "partial_credit": "분할 역할 일부나 독립 테스트 원칙이 빠진다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "상품 ID 교집합 검사와 분할별 클래스 구성 또는 실제 미등록 상품 검증을 제안한다.",
+        "partial_credit": "누출 방지를 말하지만 확인할 구체적인 점검 항목이 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "이",
+        "partial_credit": "미"
+      }
+    ]
+  },
+  {
+    "question_id": "ai-003",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "검색 누락과 정답 근거가 전달된 후의 생성 오류를 분리해 진단한다.",
+        "partial_credit": "RAG 결과가 틀렸다는 점은 짚지만 어디에서 확인할지 구분하지 않는다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "질문별 정답 규정과 검색 상위 문서·실제 전달 문맥·최종 답변의 근거성을 비교한다.",
+        "partial_credit": "검색 로그 또는 답변만 확인하고 실제 전달 문맥과의 비교가 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "기준 정답 수립, 검색 결과 확인, 올바른 문맥을 넣은 생성 비교, 수정 검증 순으로 설명한다.",
+        "partial_credit": "어느 오류인지 분류하지만 원인을 다시 확인할 대조 시험이 없다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "문서 버전·문단·상위 순위 또는 인용과 정답 문장을 확인할 방법을 제시한다.",
+        "partial_credit": "근거 확인을 언급하지만 문서 단위의 점검 항목이 모호하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "먼",
+        "partial_credit": "저"
+      }
+    ]
+  },
+  {
+    "question_id": "ai-004",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "요약의 응답 지연 및 비용과 요약 품질을 함께 진단한다.",
+        "partial_credit": "지연이나 비용만 다루거나 품질 검증을 빠뜨린다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "처리·호출 단계별 지연과 입력·출력 토큰을 계측하고 최적화 전후의 품질을 대조한다.",
+        "partial_credit": "로그나 토큰은 언급하나 병목을 구분할 방법이 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "기준 측정, 병목별 변경, 동일 데이터 비교, 적용 여부 판단을 순서대로 설명한다.",
+        "partial_credit": "변경 방안은 있으나 기준선이나 비교 조건이 정해져 있지 않다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "대표 문서와 지연 백분위, 요청별 비용, 사실 일치·누락 같은 품질 기준을 구체적으로 제시한다.",
+        "partial_credit": "정량화 항목이 일부만 있고 동일 사례 비교 기준이 모호하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "대",
+        "partial_credit": "표"
+      }
+    ]
+  },
+  {
+    "question_id": "ai-005",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "정답 확보 전의 간접 신호와 확보 후의 실제 성능 평가를 구분한다.",
+        "partial_credit": "두 시점 중 한쪽의 대응만 제시한다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "입력·예측 분포와 불확실성 등 대리 지표를 모니터링하고 정답으로 클래스별 성능을 계산한다.",
+        "partial_credit": "분포 변화 또는 실제 지표를 언급하나 측정 목적을 구분하지 못한다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "기준 기간 대비 변화 탐지, 의심 사례 분리, 정답 도착 후 비교와 대응을 연결한다.",
+        "partial_credit": "모니터링 절차는 제시하나 라벨 입수 뒤 비교·대응 연결이 약하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "신제품과 기존 제품 집단을 구분해 분류별 정밀도·재현율이나 혼동행렬과 비교 기준을 제시한다.",
+        "partial_credit": "신제품 오류를 언급하지만 어떤 집단이나 지표를 비교할지 구체성이 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "일",
+        "partial_credit": "주"
+      }
+    ]
+  },
+  {
+    "question_id": "office-001",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "비용 합계와 원본 명세서의 집계 차이를 찾고 검증 결과를 기록하는 목적을 설명한다.",
+        "partial_credit": "합계 오류는 파악하나 원인 대조나 기록 중 일부가 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "집계 범위·기간·계산식부터 확인하고 거래 ID별 누락·중복·금액·세금 차이를 대조한다.",
+        "partial_credit": "금액 대조는 설명하지만 기준 범위나 행 단위 검증이 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "원본을 보존하고 집계 조건 확인, 행 대조, 차이 승인·재계산을 순서대로 설명한다.",
+        "partial_credit": "대조는 제시하지만 변경 검토 또는 재검산 순서가 빠진다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "거래 ID, 원본 금액, 집계 금액, 차이 이유, 수정·검토 상태 등 기록 항목을 제시한다.",
+        "partial_credit": "차이를 기록한다고 하나 재검토에 필요한 정보가 모호하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "원",
+        "partial_credit": "본"
+      }
+    ]
+  },
+  {
+    "question_id": "office-002",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "결정 사항·추가 논의·후속 업무를 구분하고 담당자와 마감일의 미확정을 인식한다.",
+        "partial_credit": "회의 내용을 정리하지만 상태 구분이나 누락된 담당·마감에 대한 대응이 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "결정 기록과 후속 조치의 담당자·마감일·상태를 관리하고, 미확정 사항은 확인권자에게 묻는다.",
+        "partial_credit": "회의록 항목은 있으나 누가 각 항목을 확정하는지 불명확하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "회의 중 기록, 미확정 목록 확인 요청, 확인된 결과 반영·공유 흐름을 제시한다.",
+        "partial_credit": "회의록을 배포하지만 검토 또는 확정 절차가 없다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "결정 이유 또는 업무별 담당자·기한·미확정 상태의 예와 회신 기준을 제시한다.",
+        "partial_credit": "특정 항목이나 확인 요청 예시가 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "회",
+        "partial_credit": "의"
+      }
+    ]
+  },
+  {
+    "question_id": "office-003",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "동일한 시각의 두 요청과 우선순위·이해관계자 조정 필요성을 이해한다.",
+        "partial_credit": "두 마감이 겹친다는 점은 이해하나 조정이나 영향도를 고려하지 않는다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "요청별 실제 마감·의존 업무·지연 영향을 확인하고 분량 분할·일정 조정 같은 대안을 만든다.",
+        "partial_credit": "긴급한 일부터 하겠다고 하지만 마감·영향 판단 근거가 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "시간·작업량 확인, 우선순위 결정권자 협의, 대안 공유와 확정·추적을 연결한다.",
+        "partial_credit": "한 요청의 처리 순서는 정하지만 양쪽 조율과 확정 방법이 불명확하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "일부 자료 선제공이나 새로운 제출 시각 등 구체적인 조정안을 전달한다.",
+        "partial_credit": "연락하겠다고 하나 무엇을 언제 제공할 수 있는지 명시하지 않는다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "월",
+        "partial_credit": "간"
+      }
+    ]
+  },
+  {
+    "question_id": "office-004",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "여러 파일의 최종본 확정과 재발 방지용 권한 분리를 모두 다룬다.",
+        "partial_credit": "최종본 선정과 권한 분리 중 하나만 언급한다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "공유 문서 이력과 변경 차이를 확인해 책임자 승인을 받고 작성·검토·열람 권한을 나눈다.",
+        "partial_credit": "버전 또는 권한 분리 원칙은 제시하지만 최종 승인을 빠뜨리거나 역할이 모호하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "후보 비교, 누락 변경 합치기, 승인, 기준 공유본과 이력 관리 순으로 설명한다.",
+        "partial_credit": "공유 위치는 지정하지만 후보 검토와 확정 절차가 빠진다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "편집자와 승인권자·열람자의 구체적인 권한과 승인본 공유 방법을 설명한다.",
+        "partial_credit": "권한을 다르게 준다고 말하지만 누구에게 어떤 권한인지 불명확하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "후",
+        "partial_credit": "보"
+      }
+    ]
+  },
+  {
+    "question_id": "office-005",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "첨부 누락을 정정하는 후속 메일의 내용과 발송 전 확인을 모두 설명한다.",
+        "partial_credit": "정정 안내 또는 발송 전 검증 중 한쪽만 다룬다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "기존 메일과 연결해 정정 취지·첨부·요청 사항을 알리고 대상 파일과 접근 권한을 검증한다.",
+        "partial_credit": "첨부를 다시 보낸다고 하지만 기존 요청 식별이나 버전·권한 확인이 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "수신자·기존 메일 확인, 파일 첨부·검증, 정정 안내 발송의 순서를 제시한다.",
+        "partial_credit": "절차는 있으나 발송 전 검증이 어떤 순서인지 모호하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "원래 메일이나 제목, 파일명·버전, 받는 사람과 참조·링크 권한, 필요한 기한의 예를 든다.",
+        "partial_credit": "메일 문구나 점검 항목의 구체적 예가 제한적이다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "원",
+        "partial_credit": "래"
+      }
+    ]
+  },
+  {
+    "question_id": "behavior-001",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "의견 차이, 상대의 판단 근거 확인, 팀 결정 방식을 경험 사례로 제시한다.",
+        "partial_credit": "의견이 달랐던 사례는 있으나 상대 근거나 결정 방법이 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "경청과 질문으로 상대의 기준을 확인하고 비교 기준이나 합의 절차를 만들어 협업했다.",
+        "partial_credit": "상대 말을 들었다고 하지만 근거 확인이나 의사결정 행동이 모호하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "상황, 본인의 행동, 팀 결정과 결과 사이의 인과를 설명한다.",
+        "partial_credit": "배경과 결과는 있어도 본인이 무엇을 했는지 연결이 약하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "서로의 다른 우선 기준과 비교·실험·합의 결과를 실제 행동이 드러나도록 설명한다.",
+        "partial_credit": "갈등 주제는 구체적이나 결정 과정이나 확인 가능한 결과가 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "팀",
+        "partial_credit": " "
+      }
+    ]
+  },
+  {
+    "question_id": "behavior-002",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "예상 밖 피드백의 내용과 이해·적용·변화 확인을 경험으로 제시한다.",
+        "partial_credit": "피드백은 제시하지만 적용이나 변화 확인이 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "구체적인 예를 요청해 의미를 확인하고 개선 행동과 확인 기준을 정했다.",
+        "partial_credit": "피드백을 수용했으나 행동 변화나 확인 기준이 모호하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "피드백을 받은 상황부터 확인, 변경, 후속 결과까지 연결한다.",
+        "partial_credit": "변화는 말하지만 피드백과 결과의 연결이 약하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "피드백 예, 바꾼 행동, 후속 확인 방식과 관찰 결과를 구체적으로 제시한다.",
+        "partial_credit": "행동 또는 결과 중 하나에 구체적인 예가 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "팀",
+        "partial_credit": " "
+      }
+    ]
+  },
+  {
+    "question_id": "behavior-003",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "자신의 실수와 타인의 업무 영향, 공유 대상·시점, 완화 조치를 경험으로 설명한다.",
+        "partial_credit": "실수 경험은 있으나 공유 시점이나 영향 완화가 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "확인한 사실과 영향 범위를 신속히 공유하고 즉각 조치와 재발 방지를 제시한다.",
+        "partial_credit": "실수를 알렸으나 영향 범위나 조치가 모호하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "발견, 공유, 영향 차단, 정정 및 후속 점검 흐름을 본인의 역할과 연결한다.",
+        "partial_credit": "누군가가 해결했다는 결과만 있고 본인의 대응 과정이 약하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "무슨 오류를 누구에게 언제 알렸고 무엇을 차단·정정·점검했는지 구체적으로 설명한다.",
+        "partial_credit": "영향과 조치의 실제 예시나 확인 결과가 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "팀",
+        "partial_credit": " "
+      }
+    ]
+  },
+  {
+    "question_id": "behavior-004",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "시간 제약 속 새 업무나 도구의 학습 우선순위와 적용을 경험으로 설명한다.",
+        "partial_credit": "새 것을 배웠다고 하지만 무엇부터 학습하거나 적용했는지가 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "필요한 산출물을 기준으로 기능의 우선순위를 잡고 익힌 내용을 실제 작업에 적용·검증했다.",
+        "partial_credit": "학습 자료를 찾거나 도구를 썼으나 목표 기반 우선순위가 모호하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "요구 파악, 필요한 기능 우선 학습, 실제 적용, 결과 확인을 연결한다.",
+        "partial_credit": "학습과 산출물은 있지만 두 단계의 연결이 약하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "기간, 먼저 배운 기능, 산출물에 적용한 방법 및 품질 확인 사례를 제시한다.",
+        "partial_credit": "작업은 제시하나 기간이나 적용 결과를 구체적으로 보여주지 못한다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "이",
+        "partial_credit": "틀"
+      }
+    ]
+  },
+  {
+    "question_id": "behavior-005",
+    "version": "1.0",
+    "criteria": [
+      {
+        "id": "understanding",
+        "label": "질문 이해도",
+        "points": 20,
+        "full_credit": "불리한 결과 삭제 제안의 관련성·정확성을 확인하고 팀원과 보고서 책임자 대응을 구분한다.",
+        "partial_credit": "삭제가 부적절하다는 말은 있으나 사실 확인이나 두 대상 구분이 빠진다."
+      },
+      {
+        "id": "job_knowledge",
+        "label": "직무 적합성 및 전문 지식",
+        "points": 25,
+        "full_credit": "데이터 품질과 포함 기준을 확인하고 중요한 사실·한계를 투명하게 보고하며 책임자에게 우려를 알린다.",
+        "partial_credit": "솔직하게 쓰자고 하지만 적절한 제외 기준이나 우려 공유가 부족하다."
+      },
+      {
+        "id": "logic",
+        "label": "답변 논리성",
+        "points": 20,
+        "full_credit": "사실 확인, 팀원과 근거에 기반한 대안 협의, 책임자 전달과 기록을 연결한다.",
+        "partial_credit": "반대 의사는 보이지만 근거를 확인하고 합의·상향하는 순서가 불명확하다."
+      },
+      {
+        "id": "specificity",
+        "label": "답변 구체성",
+        "points": 20,
+        "full_credit": "원본·표본 조건·관련성 같은 확인 항목과 두 사람에게 전달할 내용을 각각 예로 든다.",
+        "partial_credit": "무엇을 확인하거나 전달하는지 구체적인 차이가 부족하다."
+      },
+      {
+        "id": "clarity",
+        "label": "표현 명확성",
+        "points": 15,
+        "full_credit": "원",
+        "partial_credit": "본"
+      }
+    ]
   }
 ]

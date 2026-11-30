@@ -193,7 +193,7 @@ async function repeatQuestion() {
   showVoiceCommandStatus();
   timerPhase.focus();
   try {
-    await current.realtime.playLine(current.question.prompt);
+    await current.realtime.playQuestion(current.question.prompt);
     if (playback.signal.aborted) return;
     realtimeStatus.textContent = "질문 음성 재생이 끝났습니다.";
     restartButton.disabled = false;
