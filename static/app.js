@@ -53,7 +53,8 @@ function showQuestion() {
     ? question.prompt
     : "직무와 질문을 선택하면 여기에 표시됩니다.";
   startButton.disabled = !question;
-  setEvaluationQuestion(question?.id ?? "");
+  setEvaluationQuestion(question?.id ?? "", question?.prompt ?? "");
+  setPracticeHistoryQuestion(question?.id ?? "");
 }
 
 function updateQuestionOptions() {
@@ -333,6 +334,7 @@ function showAnswerReview(snapshot, notice = "") {
   answerReview.hidden = false;
   restartButton.disabled = false;
   setEvaluationMaterialsVisible(true);
+  setPracticeHistoryVisible(true);
 }
 
 async function finishAnswer(message, timedOut = false) {
@@ -409,6 +411,7 @@ async function restartInterview() {
   updateVoiceCommandControls();
   showVoiceCommandStatus();
   setEvaluationMaterialsVisible(false);
+  setPracticeHistoryVisible(false);
   attempt.transcript = { original: "", draft: "", incomplete: false };
   timerPhase.textContent = "질문 음성";
   realtimeStatus.textContent = "마이크 접근을 확인하는 중입니다.";
@@ -502,6 +505,7 @@ function resetInterview() {
   timerPanel.hidden = true;
   setupFields.disabled = false;
   setEvaluationMaterialsVisible(true);
+  setPracticeHistoryVisible(true);
   startButton.focus();
 }
 

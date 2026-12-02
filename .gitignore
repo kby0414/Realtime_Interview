@@ -2,3 +2,6 @@
 /.venv/
 __pycache__/
 *.py[cod]
+/data/practice.sqlite3*
+/data/practice_demo.sqlite3*
+/data/answer_dataset.sqlite3*

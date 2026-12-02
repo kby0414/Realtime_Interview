@@ -1,11 +1,12 @@
 import logging
+import sqlite3
 from hashlib import sha256
 from os import getenv
 from pathlib import Path
 from typing import Literal
 
 from dotenv import dotenv_values
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -14,7 +15,8 @@ from agents.exceptions import AgentsException
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from rag import EvidenceResult, Rubric, evidence_result, rank_evidence, read_candidates, read_rubric
-from evaluation import EvaluationRequest, EvaluationResult, evaluate_interview
+from evaluation import EvaluationRequest, evaluate_interview
+from practice import PracticeAttempt, SavedEvaluation, list_practice, save_practice
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -22,6 +24,7 @@ STATIC_DIR = PROJECT_DIR / "static"
 QUESTIONS_FILE = PROJECT_DIR / "data" / "questions.json"
 RUBRICS_FILE = PROJECT_DIR / "data" / "rubrics.json"
 KNOWLEDGE_FILE = PROJECT_DIR / "data" / "knowledge.json"
+HISTORY_FILE = PROJECT_DIR / "data" / "answer_dataset.sqlite3"
 AGENT_DIR = PROJECT_DIR / "Agent"
 REALTIME_MODEL = "gpt-realtime-2.1-mini"
 OPENAI_BASE_URL = "https://api.openai.com/v1"
@@ -115,8 +118,23 @@ def search_question_evidence(question: Question) -> EvidenceResult:
     return evidence_result(question_id, ranked)
 
 
+@app.get("/api/questions/{question_id}/history")
+def get_practice_history(
+    question_id: str, response: Response, limit: int = Query(10, ge=1, le=50)
+) -> list[PracticeAttempt]:
+    require_question(question_id)
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        return list_practice(HISTORY_FILE, question_id, limit)
+    except (sqlite3.Error, ValidationError) as exc:
+        logger.warning("Practice history read failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="연습 기록을 읽지 못했습니다.") from exc
+
+
 @app.post("/api/questions/{question_id}/evaluation")
-async def evaluate_answer(question_id: str, submission: EvaluationRequest) -> EvaluationResult:
+async def evaluate_answer(
+    question_id: str, submission: EvaluationRequest, response: Response
+) -> SavedEvaluation:
     question = require_question(question_id)
     rubric = load_question_rubric(question)
     request_key = (question_id, sha256(submission.answer.encode("utf-8")).digest())
@@ -129,9 +147,19 @@ async def evaluate_answer(question_id: str, submission: EvaluationRequest) -> Ev
         async with AsyncOpenAI(
             api_key=get_openai_key(), base_url=OPENAI_BASE_URL, timeout=30.0, max_retries=0
         ) as client:
-            return await evaluate_interview(
+            result = await evaluate_interview(
                 client, AGENT_DIR, question.role, question.prompt, submission.answer, rubric, evidence,
             )
+        try:
+            practice = await run_in_threadpool(save_practice, HISTORY_FILE, submission.answer, result)
+        except (sqlite3.Error, ValidationError) as exc:
+            logger.warning("Practice history write failed: %s", type(exc).__name__)
+            raise HTTPException(
+                status_code=503,
+                detail="답변은 채점했지만 연습 기록을 저장하지 못했습니다. 다시 시도해 주세요.",
+            ) from exc
+        response.headers["Cache-Control"] = "no-store"
+        return SavedEvaluation(**result.model_dump(), practice=practice)
     except OSError as exc:
         logger.warning("Evaluation prompt loading failed: %s", type(exc).__name__)
         raise HTTPException(status_code=500, detail="평가 에이전트 지침을 읽을 수 없습니다.") from exc

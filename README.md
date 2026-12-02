@@ -45,7 +45,7 @@ FastAPI가 OpenAI Realtime 세션을 만들고, 브라우저는 같은 WebRTC �
 
 ## 평가 기준 및 RAG 근거
 
-질문을 선택하거나 답변 확인 화면에 도착한 뒤 **평가 기준 및 근거**를 펼칩니다. 질문별 100점 배점과 채점 기준을 확인하고, **근거 검색**을 누르면 관련 참고 자료의 요약과 원문 링크를 볼 수 있습니다.
+질문을 선택하거나 답변을 확인할 때 **평가 기준 보기**를 누르면 오른쪽 패널에서 문항별 배점과 만점·부분 점수 기준을 확인할 수 있습니다. 질문 아래 **이 질문의 참고 자료**를 펼치면 해당 문항의 RAG 검색 결과와 원문 링크가 나타납니다. 평가 결과에는 각 항목에서 실제 사용한 출처가 표시됩니다.
 
 - `data/rubrics.json`의 고정 기준은 `GET /api/questions/{question_id}/rubric`에서 조회합니다. 질문 ID와 기준 버전은 이후 평가 결과를 비교할 때 사용합니다.
 - `POST /api/questions/{question_id}/evidence`는 `data/knowledge.json`에서 직무와 질문에 맞는 요약을 고르고, 질문과 요약의 임베딩 유사도 순으로 최대 3개를 반환합니다.
@@ -59,6 +59,27 @@ FastAPI가 OpenAI Realtime 세션을 만들고, 브라우저는 같은 WebRTC �
 2. `Agent_b`가 기준별 점수와 감점 이유를 작성합니다. 서버가 배점 범위, 답변 인용, 출처 ID를 검증하고 총점을 계산합니다.
 3. `Agent_c`가 검증한 채점 결과를 바탕으로 개선 방향과 답변 예시를 작성합니다.
 
+면접 화면의 **Agent 평가 과정**에서 평가 전에 각 Agent의 역할을 볼 수 있습니다. 평가가 끝나면 같은 패널에서 기준별 참고 근거, 점수·감점 이유, 개선 방향과 검수 결과를 펼쳐 볼 수 있습니다. 결과 화면의 **Agent별 결과 보기**를 누르면 해당 패널로 이동합니다.
+
 점수는 연습용입니다. 수정 전 전사 원문은 평가 요청에 포함하지 않습니다.
 
 결과 화면의 **평가 음성 듣기**를 누르면 서버가 검증된 총점과 감점 근거, 개선 방향으로 구성한 안내문을 Realtime이 읽습니다. **음성 안내 문장 보기**에서 내용을 확인할 수 있으며 재생 중에는 **재생 중지**가 표시됩니다. 이 재생은 기존 평가 결과를 사용하고 마이크 음성을 전송하지 않습니다.
+
+## SQLite 연습 기록
+
+SQLite는 별도 DB 서버 없이 파일에 데이터를 저장합니다. 이 프로젝트는 Python 기본 모듈 `sqlite3`를 사용하며, 연습 기록을 `data/answer_dataset.sqlite3`에 저장합니다. 파일이 없으면 첫 조회나 저장 때 만들어집니다. `record_source`가 `live`인 행은 프로그램에서 평가한 기록이고, `demo`인 행은 시연용 예시입니다.
+
+1. 답변 평가를 누르면 FastAPI의 `POST /api/questions/{question_id}/evaluation`이 기존 RAG와 Agent 채점을 실행합니다.
+2. 검증된 점수를 받으면 `practice.py`의 `save_practice()`가 `INSERT`로 제출한 최종 답변, 문항 ID, 기준 버전, 총점, 항목별 점수, 저장 시각을 기록합니다. SQL에서 `?`는 Python이 넘겨준 값을 넣는 자리입니다.
+3. 같은 문항과 기준 버전에서 직전 실제 기록과 가장 최근 시연용 예시를 각각 `SELECT`로 찾습니다. 새 기록 저장과 비교 기준 조회는 한 트랜잭션으로 연결됩니다.
+4. 결과 화면의 **이전 결과와 비교**에서 두 답변과 총점·항목별 차이를 볼 수 있습니다. 비교할 기록이 두 건이면 **비교 기준**에서 날짜와 점수로 고를 수 있습니다.
+
+질문을 고른 뒤 오른쪽 **연습 기록**을 펼치면 기존 기록을 최근순으로 최대 50건 열어볼 수 있습니다. 날짜와 점수를 선택하면 제출한 답변과 채점 기준 버전을 확인할 수 있습니다.
+
+[FastAPI의 문서 화면](http://127.0.0.1:8000/docs)에서 `GET /api/questions/{question_id}/history`를 펼치고 **Try it out**을 누릅니다. `question_id`에 `qa-003`처럼 연습한 문항 ID를 입력하면 최신 기록부터 조회됩니다. 해당 문항의 기록이 비어 있으면 `[]`가 표시됩니다. DB 파일은 프로젝트의 로컬 연습 기록을 보관하며 Git에서 제외합니다.
+
+SQL로 직접 조회하려면 프로젝트 폴더의 CMD에서 다음 명령을 실행합니다.
+
+```cmd
+.venv\Scripts\python.exe -X utf8 -c "import sqlite3; db = sqlite3.connect('file:data/answer_dataset.sqlite3?mode=ro', uri=True); print(db.execute('SELECT id, question_id, total_score, rubric_version, record_source FROM practice_attempts ORDER BY created_at DESC, id DESC LIMIT 10').fetchall()); db.close()"
+```

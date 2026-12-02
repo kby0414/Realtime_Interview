@@ -1,6 +1,11 @@
 const evaluationMaterials = document.querySelector("#evaluation-materials");
+const rubricDrawer = document.querySelector("#rubric-drawer");
+const openRubricButton = document.querySelector("#open-rubric");
+const rubricQuestion = document.querySelector("#rubric-question");
 const rubricStatus = document.querySelector("#rubric-status");
 const rubricCriteria = document.querySelector("#rubric-criteria");
+const retryRubric = document.querySelector("#retry-rubric");
+const questionReferences = document.querySelector("#question-references");
 const searchEvidenceButton = document.querySelector("#search-evidence");
 const evidenceStatus = document.querySelector("#evidence-status");
 const evidenceList = document.querySelector("#evidence-list");
@@ -8,30 +13,39 @@ const evidenceList = document.querySelector("#evidence-list");
 let materialQuestionId = "";
 let materialRequests = new AbortController();
 let rubricRequested = false;
+let evidenceRequested = false;
+let rubricScrollPosition;
 
 function setEvaluationMaterialsVisible(visible) {
   evaluationMaterials.hidden = !visible || !materialQuestionId;
-  if (evaluationMaterials.hidden) evaluationMaterials.open = false;
+  if (evaluationMaterials.hidden) {
+    rubricDrawer.close();
+    questionReferences.open = false;
+  }
 }
 
-function setEvaluationQuestion(questionId) {
+function setEvaluationQuestion(questionId, questionText) {
   if (questionId !== materialQuestionId) {
     materialRequests.abort();
     materialRequests = new AbortController();
     materialQuestionId = questionId;
     rubricRequested = false;
-    evaluationMaterials.open = false;
+    evidenceRequested = false;
+    rubricDrawer.close();
+    questionReferences.open = false;
+    rubricQuestion.textContent = questionText;
     rubricStatus.textContent = "";
     evidenceStatus.textContent = "";
     rubricCriteria.replaceChildren();
     evidenceList.replaceChildren();
-    searchEvidenceButton.disabled = false;
+    retryRubric.hidden = true;
+    searchEvidenceButton.hidden = true;
   }
   setEvaluationMaterialsVisible(true);
 }
 
-async function fetchEvaluationMaterial(type, signal, options = {}) {
-  const id = encodeURIComponent(materialQuestionId);
+async function fetchQuestionData(questionId, type, signal, options = {}) {
+  const id = encodeURIComponent(questionId);
   const response = await fetch(`/api/questions/${id}/${type}`, { ...options, signal });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
@@ -47,12 +61,13 @@ function elementWithText(tag, text) {
 }
 
 async function showRubric() {
-  if (!evaluationMaterials.open || rubricRequested || !materialQuestionId) return;
+  if (!rubricDrawer.open || rubricRequested || !materialQuestionId) return;
   rubricRequested = true;
   const { signal } = materialRequests;
+  retryRubric.hidden = true;
   rubricStatus.textContent = "평가 기준을 불러오는 중입니다.";
   try {
-    const rubric = await fetchEvaluationMaterial("rubric", signal);
+    const rubric = await fetchQuestionData(materialQuestionId, "rubric", signal);
     if (signal.aborted) return;
     rubricStatus.textContent = `배점 합계 ${rubric.total_points}점 · 기준 버전 ${rubric.version}`;
     for (const criterion of rubric.criteria) {
@@ -68,17 +83,19 @@ async function showRubric() {
     if (signal.aborted) return;
     rubricStatus.textContent = error.message;
     rubricRequested = false;
+    retryRubric.hidden = false;
   }
 }
 
 async function showEvidence() {
-  if (!materialQuestionId || searchEvidenceButton.disabled) return;
+  if (!questionReferences.open || evaluationMaterials.hidden || evidenceRequested) return;
+  evidenceRequested = true;
   const { signal } = materialRequests;
-  searchEvidenceButton.disabled = true;
+  searchEvidenceButton.hidden = true;
   evidenceList.replaceChildren();
-  evidenceStatus.textContent = "평가 근거를 검색하는 중입니다.";
+  evidenceStatus.textContent = "이 질문의 참고 자료를 검색하는 중입니다.";
   try {
-    const result = await fetchEvaluationMaterial("evidence", signal, { method: "POST" });
+    const result = await fetchQuestionData(materialQuestionId, "evidence", signal, { method: "POST" });
     if (signal.aborted) return;
     evidenceStatus.textContent = result.status === "available"
       ? `관련 근거 ${result.sources.length}개를 찾았습니다.`
@@ -100,10 +117,23 @@ async function showEvidence() {
   } catch (error) {
     if (signal.aborted) return;
     evidenceStatus.textContent = error.message;
-  } finally {
-    if (!signal.aborted) searchEvidenceButton.disabled = false;
+    evidenceRequested = false;
+    searchEvidenceButton.hidden = false;
   }
 }
 
-evaluationMaterials.addEventListener("toggle", showRubric);
+openRubricButton.addEventListener("click", () => {
+  rubricScrollPosition = { left: window.scrollX, top: window.scrollY };
+  rubricDrawer.showModal();
+  window.scrollTo(rubricScrollPosition);
+  showRubric();
+});
+rubricDrawer.addEventListener("close", () => {
+  if (!evaluationMaterials.hidden) {
+    openRubricButton.focus({ preventScroll: true });
+    window.scrollTo(rubricScrollPosition);
+  }
+});
+retryRubric.addEventListener("click", showRubric);
+questionReferences.addEventListener("toggle", showEvidence);
 searchEvidenceButton.addEventListener("click", showEvidence);

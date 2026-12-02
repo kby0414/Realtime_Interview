@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>면접 설정 | 직무별 AI 면접 연습실</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=4">
     <script src="/static/audio-settings.js" defer></script>
     <script src="/static/realtime.js" defer></script>
-    <script src="/static/rubric.js" defer></script>
-    <script src="/static/evaluation.js" defer></script>
-    <script src="/static/app.js" defer></script>
+    <script src="/static/rubric.js?v=4" defer></script>
+    <script src="/static/evaluation.js?v=3" defer></script>
+    <script src="/static/app.js?v=3" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -86,6 +86,20 @@
             <p id="preview-question" class="question-text">직무와 질문을 선택하면 여기에 표시됩니다.</p>
           </div>
 
+          <div id="evaluation-materials" class="question-materials" hidden>
+            <button id="open-rubric" type="button" aria-haspopup="dialog" aria-controls="rubric-drawer">
+              평가 기준 보기
+            </button>
+            <details id="question-references" class="rubric-panel">
+              <summary>이 질문의 참고 자료</summary>
+              <div class="question-reference-content" role="region" aria-label="검색된 참고 자료" tabindex="0">
+                <p id="evidence-status" class="status" role="status"></p>
+                <button id="search-evidence" type="button" hidden>참고 자료 다시 검색</button>
+                <ul id="evidence-list" class="reference-list" aria-label="검색된 근거"></ul>
+              </div>
+            </details>
+          </div>
+
           <div id="interview-timer" class="timer-panel" hidden>
             <h2 id="timer-phase" tabindex="-1" aria-live="polite"></h2>
             <p id="realtime-status" class="status" role="status" hidden></p>
@@ -106,7 +120,7 @@
                 <p id="original-transcript" class="transcript-text"></p>
               </details>
               <div class="evaluation-actions">
-                <p class="status">답변 평가를 누르면 수정란의 텍스트를 OpenAI에 전송합니다.</p>
+                <p class="status">수정란의 텍스트를 OpenAI에 전송합니다. 평가가 완료되면 제출한 답변과 점수를 로컬 연습 기록에 저장합니다.</p>
                 <button id="evaluate-answer" class="primary-action" type="button" disabled>답변 평가</button>
                 <p id="evaluation-status" class="status" role="status" hidden></p>
               </div>
@@ -115,6 +129,31 @@
               <h3 id="evaluation-title" tabindex="-1">면접 연습 결과</h3>
               <p id="evaluation-score" class="evaluation-score"></p>
               <p id="evaluation-version" class="question-meta"></p>
+              <p class="status"><a href="#agent-panel">Agent별 결과 보기</a></p>
+              <details id="practice-comparison">
+                <summary>이전 결과와 비교</summary>
+                <div hidden>
+                  <label for="practice-reference">비교 기준</label>
+                  <select id="practice-reference"></select>
+                </div>
+                <p id="practice-comparison-status" class="status" role="status"></p>
+                <div id="practice-answers" class="practice-answers" hidden>
+                  <section aria-labelledby="previous-attempt-title">
+                    <h4 id="previous-attempt-title">이전 답변</h4>
+                    <p id="previous-attempt-meta" class="question-meta"></p>
+                    <p id="previous-attempt-answer" class="transcript-text"></p>
+                  </section>
+                  <section aria-labelledby="current-attempt-title">
+                    <h4 id="current-attempt-title">이번 답변</h4>
+                    <p id="current-attempt-meta" class="question-meta"></p>
+                    <p id="current-attempt-answer" class="transcript-text"></p>
+                  </section>
+                </div>
+                <section id="practice-score-changes" aria-labelledby="practice-score-title" hidden>
+                  <h4 id="practice-score-title">항목별 점수 변화</h4>
+                  <ul id="practice-criterion-changes" class="reference-list"></ul>
+                </section>
+              </details>
               <button id="play-evaluation-feedback" class="primary-action" type="button">평가 음성 듣기</button>
               <p id="evaluation-audio-status" class="status" role="status" hidden></p>
               <audio id="evaluation-audio" autoplay></audio>
@@ -138,12 +177,6 @@
                 <h4 id="sample-answer-title">개선 답변 예시</h4>
                 <p id="evaluation-example" class="transcript-text"></p>
               </section>
-              <details>
-                <summary>Agent_a 근거와 Agent_c 검수</summary>
-                <ul id="evaluation-sources" class="reference-list"></ul>
-                <p id="evaluation-limitations" class="status" hidden></p>
-                <p id="evaluation-review" class="transcript-text"></p>
-              </details>
             </section>
             <p id="voice-command-status" class="status" role="status" hidden></p>
             <div class="timer-actions">
@@ -157,23 +190,63 @@
             </div>
           </div>
 
-          <details id="evaluation-materials" class="rubric-panel" hidden>
-            <summary>평가 기준 및 근거</summary>
-            <section aria-labelledby="rubric-title">
-              <h3 id="rubric-title">질문별 평가 기준</h3>
-              <p id="rubric-status" class="status" role="status"></p>
-              <ul id="rubric-criteria" class="reference-list" aria-label="평가 항목"></ul>
-            </section>
-            <section aria-labelledby="evidence-title">
-              <h3 id="evidence-title">평가 근거 자료</h3>
-              <button id="search-evidence" type="button">근거 검색</button>
-              <p id="evidence-status" class="status" role="status"></p>
-              <ul id="evidence-list" class="reference-list" aria-label="검색된 근거"></ul>
-            </section>
+          <details id="practice-history" class="rubric-panel" hidden>
+            <summary>연습 기록</summary>
+            <p id="practice-history-status" class="status" role="status"></p>
+            <button id="retry-practice-history" type="button" hidden>연습 기록 다시 불러오기</button>
+            <ol id="practice-history-list" class="reference-list" aria-label="최근 연습 기록"></ol>
+          </details>
+
+        </section>
+
+        <section id="agent-panel" class="panel agent-panel" aria-labelledby="agent-panel-title" tabindex="-1">
+          <h2 id="agent-panel-title">Agent 평가 과정</h2>
+          <p id="agent-panel-status" class="status" role="status">답변을 평가하면 각 Agent의 결과를 볼 수 있습니다.</p>
+
+          <details name="agent-steps">
+            <summary>Agent_a · 근거 정리</summary>
+            <p class="agent-role">RAG가 찾은 참고 자료를 문항의 평가 기준에 연결합니다.</p>
+            <div class="agent-output" hidden>
+              <ul id="evaluation-sources" class="reference-list" aria-label="평가에 연결한 참고 자료"></ul>
+              <p id="evaluation-limitations" class="status" hidden></p>
+            </div>
+          </details>
+
+          <details name="agent-steps">
+            <summary>Agent_b · 답변 채점</summary>
+            <p class="agent-role">제출한 답변을 기준별로 채점하고 감점 이유를 작성합니다.</p>
+            <div class="agent-output" hidden>
+              <ul id="agent-criterion-scores" class="reference-list" aria-label="Agent_b 항목별 점수"></ul>
+            </div>
+          </details>
+
+          <details name="agent-steps">
+            <summary>Agent_c · 피드백과 검수</summary>
+            <p class="agent-role">검증된 채점 결과를 바탕으로 개선 방향과 답변 예시를 작성합니다.</p>
+            <div class="agent-output" hidden>
+              <ul id="agent-improvements" class="reference-list" aria-label="Agent_c 개선 방향"></ul>
+              <p id="evaluation-review" class="transcript-text" hidden></p>
+              <p class="status"><a href="#sample-answer-title">개선 답변 예시 보기</a></p>
+            </div>
           </details>
         </section>
       </div>
     </main>
+
+    <dialog id="rubric-drawer" class="rubric-drawer" aria-labelledby="rubric-title">
+      <header class="rubric-drawer-header">
+        <h2 id="rubric-title">질문별 평가 기준</h2>
+        <form method="dialog">
+          <button type="submit" autofocus>닫기</button>
+        </form>
+      </header>
+      <div class="rubric-drawer-content" role="region" aria-label="평가 기준 내용" tabindex="0">
+        <p id="rubric-question" class="question-text"></p>
+        <p id="rubric-status" class="status" role="status"></p>
+        <button id="retry-rubric" type="button" hidden>평가 기준 다시 불러오기</button>
+        <ul id="rubric-criteria" class="reference-list" aria-label="평가 항목"></ul>
+      </div>
+    </dialog>
 
     <dialog id="speaker-settings" class="audio-dialog" aria-labelledby="speaker-title">
       <h2 id="speaker-title">스피커 설정</h2>
