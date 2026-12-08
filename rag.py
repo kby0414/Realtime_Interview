@@ -5,8 +5,10 @@ from typing import Literal
 from openai import OpenAI
 from pydantic import BaseModel, Field, HttpUrl, TypeAdapter, model_validator
 
+from interview_foundation.config import RAG
 
-EMBEDDING_MODEL = "text-embedding-3-small"
+
+EMBEDDING_MODEL = RAG.embedding_model
 MAX_RESULTS = 3
 MIN_EVIDENCE = 2
 _vector_cache: dict[str, list[float]] = {}
