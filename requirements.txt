@@ -1,6 +1,13 @@
+beautifulsoup4==4.15.0
+chromadb==1.5.9
 fastapi==0.165.0
 openai==3.59.0
 openai-agents==0.26.0
+protego==0.7.0
 pydantic==2.14.4
 python-dotenv==1.2.4
+sentence-transformers==5.7.0
+tiktoken==0.14.0
+# Windows GPU setup uses the matching CUDA wheel. See README.md.
+torch==2.12.0
 uvicorn==0.54.0

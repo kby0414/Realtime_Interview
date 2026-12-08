@@ -17,6 +17,7 @@ from pydantic import BaseModel, TypeAdapter, ValidationError
 from rag import EvidenceResult, Rubric, evidence_result, rank_evidence, read_candidates, read_rubric
 from evaluation import EvaluationRequest, evaluate_interview
 from practice import PracticeAttempt, SavedEvaluation, list_practice, save_practice
+from interview_foundation.config import SQLITE_PATH
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ STATIC_DIR = PROJECT_DIR / "static"
 QUESTIONS_FILE = PROJECT_DIR / "data" / "questions.json"
 RUBRICS_FILE = PROJECT_DIR / "data" / "rubrics.json"
 KNOWLEDGE_FILE = PROJECT_DIR / "data" / "knowledge.json"
-HISTORY_FILE = PROJECT_DIR / "data" / "answer_dataset.sqlite3"
+HISTORY_FILE = SQLITE_PATH
 AGENT_DIR = PROJECT_DIR / "Agent"
 REALTIME_MODEL = "gpt-realtime-2.1-mini"
 OPENAI_BASE_URL = "https://api.openai.com/v1"
